@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шифр Цезаря - CryptoLab</title>
+    <meta name="description" content="Изучите и используйте шифр Цезаря - классический метод шифрования с интерактивными инструментами.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__brand">
+                    <h1 class="logo">🔐 CryptoLab</h1>
+                </div>
+                
+                <button class="nav__toggle" aria-label="Открыть меню">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                
+                <ul class="nav__menu">
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link">Главная</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="caesar.html" class="nav__link nav__link--active">Цезарь</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="vigenere.html" class="nav__link">Виженер</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="modern.html" class="nav__link">Современные</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="history.html" class="nav__link">История</a>
+                    </li>
+                    <li class="nav__item">
+                        <button class="theme-toggle" aria-label="Переключить тему">
+                            <span class="theme-toggle__icon">🌙</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__content">
+                    <div class="page-hero__breadcrumb">
+                        <a href="index.html">Главная</a> / <span>Шифр Цезаря</span>
+                    </div>
+                    <h1 class="page-hero__title">🏛️ Шифр Цезаря</h1>
+                    <p class="page-hero__description">
+                        Самый известный шифр замещения, названный в честь Юлия Цезаря. 
+                        Каждая буква заменяется на букву, стоящую на фиксированное количество позиций дальше в алфавите.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Tool -->
+        <section class="cipher-tool">
+            <div class="container">
+                <h2 class="section__title">Интерактивный инструмент</h2>
+                
+                <div class="tool">
+                    <div class="tool__controls">
+                        <div class="control-group">
+                            <label for="caesar-mode" class="control-label">Режим:</label>
+                            <div class="radio-group">
+                                <input type="radio" id="encrypt" name="mode" value="encrypt" checked>
+                                <label for="encrypt" class="radio-label">Шифрование</label>
+                                <input type="radio" id="decrypt" name="mode" value="decrypt">
+                                <label for="decrypt" class="radio-label">Дешифрование</label>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="caesar-shift" class="control-label">Сдвиг (1-25):</label>
+                            <div class="slider-container">
+                                <input type="range" id="caesar-shift" min="1" max="25" value="3" class="range-slider">
+                                <span class="slider-value" id="shift-value">3</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tool__workspace">
+                        <div class="input-group">
+                            <label for="input-text" class="input-label">Исходный текст:</label>
+                            <textarea 
+                                id="input-text" 
+                                class="tool-textarea" 
+                                placeholder="Введите текст для шифрования..."
+                                rows="4"
+                            >HELLO WORLD</textarea>
+                        </div>
+                        
+                        <div class="transform-indicator">
+                            <div class="transform-arrow">↓</div>
+                            <div class="transform-label">Шифр Цезаря (сдвиг: <span id="display-shift">3</span>)</div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="output-text" class="input-label">Результат:</label>
+                            <textarea 
+                                id="output-text" 
+                                class="tool-textarea" 
+                                readonly
+                                rows="4"
+                            >KHOOR ZRUOG</textarea>
+                            <button class="copy-btn" id="copy-result" aria-label="Копировать результат">📋</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool__actions">
+                        <button class="btn btn--primary" id="process-text">Обработать</button>
+                        <button class="btn btn--secondary" id="clear-text">Очистить</button>
+                        <button class="btn btn--secondary" id="swap-text">Поменять местами</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theory Section -->
+        <section class="theory">
+            <div class="container">
+                <div class="theory-grid">
+                    <div class="theory__content">
+                        <h2 class="section__title">Как работает шифр Цезаря</h2>
+                        
+                        <div class="theory__block">
+                            <h3>📚 Принцип работы</h3>
+                            <p>
+                                Шифр Цезаря работает путем сдвига каждой буквы в алфавите на фиксированное количество позиций. 
+                                Например, при сдвиге на 3 позиции:
+                            </p>
+                            <ul>
+                                <li><strong>A → D</strong> (A + 3 = D)</li>
+                                <li><strong>B → E</strong> (B + 3 = E)</li>
+                                <li><strong>X → A</strong> (X + 3 = A, циклический сдвиг)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="theory__block">
+                            <h3>🔢 Математическая формула</h3>
+                            <div class="formula">
+                                <p><strong>Шифрование:</strong> E(x) = (x + k) mod 26</p>
+                                <p><strong>Дешифрование:</strong> D(x) = (x - k) mod 26</p>
+                                <p>где <em>k</em> - величина сдвига, <em>x</em> - позиция буквы в алфавите</p>
+                            </div>
+                        </div>
+                        
+                        <div class="theory__block">
+                            <h3>💡 Интересные факты</h3>
+                            <ul>
+                                <li>Юлий Цезарь использовал сдвиг на 3 позиции</li>
+                                <li>Шифр легко взломать методом перебора (всего 25 вариантов)</li>
+                                <li>ROT13 - популярная разновидность с сдвигом на 13 позиций</li>
+                                <li>Первое документированное использование - I век до н.э.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="theory__visual">
+                        <div class="alphabet-wheel">
+                            <h3>Алфавитное колесо</h3>
+                            <div class="wheel-container">
+                                <div class="wheel wheel--outer" id="outer-wheel">
+                                    <div class="wheel__letters">
+                                        ABCDEFGHIJKLMNOPQRSTUVWXYZ
+                                    </div>
+                                </div>
+                                <div class="wheel wheel--inner" id="inner-wheel">
+                                    <div class="wheel__letters">
+                                        DEFGHIJKLMNOPQRSTUVWXYZABC
+                                    </div>
+                                </div>
+                                <div class="wheel__center">
+                                    <span id="wheel-shift">3</span>
+                                </div>
+                            </div>
+                            <p class="wheel-description">
+                                Внешнее кольцо - исходный алфавит, внутреннее - зашифрованный
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section class="examples">
+            <div class="container">
+                <h2 class="section__title">Примеры и упражнения</h2>
+                
+                <div class="tabs">
+                    <div class="tabs__nav">
+                        <button class="tabs__btn tabs__btn--active" data-tab="examples">Примеры</button>
+                        <button class="tabs__btn" data-tab="exercises">Упражнения</button>
+                        <button class="tabs__btn" data-tab="history">История</button>
+                    </div>
+                    
+                    <div class="tabs__content">
+                        <div class="tab-pane tab-pane--active" id="examples">
+                            <div class="examples-grid">
+                                <div class="example">
+                                    <h4>Сдвиг на 1 (ROT1)</h4>
+                                    <p><strong>Исходный:</strong> HELLO</p>
+                                    <p><strong>Зашифрованный:</strong> IFMMP</p>
+                                </div>
+                                <div class="example">
+                                    <h4>Сдвиг на 13 (ROT13)</h4>
+                                    <p><strong>Исходный:</strong> CRYPTOGRAPHY</p>
+                                    <p><strong>Зашифрованный:</strong> PELCGBTENCUL</p>
+                                </div>
+                                <div class="example">
+                                    <h4>Сдвиг на 25</h4>
+                                    <p><strong>Исходный:</strong> ZEBRA</p>
+                                    <p><strong>Зашифрованный:</strong> YDAQZ</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="exercises">
+                            <div class="exercises">
+                                <div class="exercise">
+                                    <h4>Упражнение 1</h4>
+                                    <p>Расшифруйте сообщение (сдвиг 7):</p>
+                                    <p class="cipher-text">ZLYKPWN ZUCLAN</p>
+                                    <details class="solution">
+                                        <summary>Показать ответ</summary>
+                                        <p><strong>Ответ:</strong> SCIENCE MUSEUM</p>
+                                    </details>
+                                </div>
+                                
+                                <div class="exercise">
+                                    <h4>Упражнение 2</h4>
+                                    <p>Зашифруйте сообщение (сдвиг 5):</p>
+                                    <p class="plain-text">PROGRAMMING</p>
+                                    <details class="solution">
+                                        <summary>Показать ответ</summary>
+                                        <p><strong>Ответ:</strong> UWTLWFRRNSM</p>
+                                    </details>
+                                </div>
+                                
+                                <div class="exercise">
+                                    <h4>Упражнение 3</h4>
+                                    <p>Найдите сдвиг для этого сообщения:</p>
+                                    <p class="cipher-text">WKH TXLFN EURZQ IRA</p>
+                                    <p class="hint">Подсказка: "THE QUICK BROWN FOX"</p>
+                                    <details class="solution">
+                                        <summary>Показать ответ</summary>
+                                        <p><strong>Ответ:</strong> Сдвиг на 3</p>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="history">
+                            <div class="history-content">
+                                <h3>Историческое использование</h3>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-year">58-50 до н.э.</div>
+                                        <div class="timeline-content">
+                                            <h4>Галльские войны</h4>
+                                            <p>Юлий Цезарь использовал шифр для защиты военных сообщений</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-year">121 н.э.</div>
+                                        <div class="timeline-content">
+                                            <h4>Светоний</h4>
+                                            <p>Первое письменное описание шифра Цезаря</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-year">1990-е</div>
+                                        <div class="timeline-content">
+                                            <h4>ROT13 в Usenet</h4>
+                                            <p>Использование для сокрытия спойлеров и оскорбительного контента</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section class="page-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link nav-link--prev">
+                        ← Главная страница
+                    </a>
+                    <a href="vigenere.html" class="nav-link nav-link--next">
+                        Шифр Виженера →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3>🔐 CryptoLab</h3>
+                    <p>Изучайте криптографию интерактивно</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="caesar.html">Шифр Цезаря</a></li>
+                        <li><a href="vigenere.html">Шифр Виженера</a></li>
+                        <li><a href="modern.html">Современные шифры</a></li>
+                        <li><a href="history.html">История</a></li>
+                    </ul>
+                </div>
+                <div class="footer__info">
+                    <h4>Информация</h4>
+                    <p>Образовательный проект для изучения основ криптографии и шифрования.</p>
+                    <p>&copy; 2024 CryptoLab. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

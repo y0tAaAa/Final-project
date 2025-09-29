@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Современные шифры - CryptoLab</title>
+    <meta name="description" content="Изучите современные алгоритмы шифрования: AES, RSA, эллиптические кривые и квантовую криптографию.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__brand">
+                    <h1 class="logo">🔐 CryptoLab</h1>
+                </div>
+                
+                <button class="nav__toggle" aria-label="Открыть меню">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                
+                <ul class="nav__menu">
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link">Главная</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="caesar.html" class="nav__link">Цезарь</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="vigenere.html" class="nav__link">Виженер</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="modern.html" class="nav__link nav__link--active">Современные</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="history.html" class="nav__link">История</a>
+                    </li>
+                    <li class="nav__item">
+                        <button class="theme-toggle" aria-label="Переключить тему">
+                            <span class="theme-toggle__icon">🌙</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__content">
+                    <div class="page-hero__breadcrumb">
+                        <a href="index.html">Главная</a> / <span>Современные шифры</span>
+                    </div>
+                    <h1 class="page-hero__title">⚡ Современные шифры</h1>
+                    <p class="page-hero__description">
+                        Изучите алгоритмы, которые защищают наш цифровой мир: от симметричного шифрования 
+                        до асимметричной криптографии и квантовых технологий будущего.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Algorithm Categories -->
+        <section class="algorithm-categories">
+            <div class="container">
+                <h2 class="section__title">Категории современных алгоритмов</h2>
+                
+                <div class="categories-grid">
+                    <div class="category-card" data-category="symmetric">
+                        <div class="category__icon">🔒</div>
+                        <h3 class="category__title">Симметричное шифрование</h3>
+                        <p class="category__description">
+                            Один ключ для шифрования и дешифрования. Быстро и эффективно для больших объемов данных.
+                        </p>
+                        <div class="category__examples">
+                            <span class="tag">AES</span>
+                            <span class="tag">DES</span>
+                            <span class="tag">ChaCha20</span>
+                        </div>
+                        <a href="#symmetric-details" class="category__btn">Изучить</a>
+                    </div>
+                    
+                    <div class="category-card" data-category="asymmetric">
+                        <div class="category__icon">🔐</div>
+                        <h3 class="category__title">Асимметричное шифрование</h3>
+                        <p class="category__description">
+                            Пара ключей: открытый и закрытый. Решает проблему распределения ключей.
+                        </p>
+                        <div class="category__examples">
+                            <span class="tag">RSA</span>
+                            <span class="tag">ECC</span>
+                            <span class="tag">Diffie-Hellman</span>
+                        </div>
+                        <a href="#asymmetric-details" class="category__btn">Изучить</a>
+                    </div>
+                    
+                    <div class="category-card" data-category="hash">
+                        <div class="category__icon">⚡</div>
+                        <h3 class="category__title">Хеш-функции</h3>
+                        <p class="category__description">
+                            Односторонние функции для проверки целостности данных и создания цифровых подписей.
+                        </p>
+                        <div class="category__examples">
+                            <span class="tag">SHA-256</span>
+                            <span class="tag">MD5</span>
+                            <span class="tag">BLAKE2</span>
+                        </div>
+                        <a href="#hash-details" class="category__btn">Изучить</a>
+                    </div>
+                    
+                    <div class="category-card" data-category="quantum">
+                        <div class="category__icon">🌐</div>
+                        <h3 class="category__title">Квантовая криптография</h3>
+                        <p class="category__description">
+                            Криптография будущего, основанная на принципах квантовой механики.
+                        </p>
+                        <div class="category__examples">
+                            <span class="tag">BB84</span>
+                            <span class="tag">QKD</span>
+                            <span class="tag">Post-quantum</span>
+                        </div>
+                        <a href="#quantum-details" class="category__btn">Изучить</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Algorithm Details Sections -->
+        <section class="algorithm-details" id="symmetric-details">
+            <div class="container">
+                <h2 class="section__title">Симметричное шифрование</h2>
+                
+                <div class="algorithm-tabs tabs">
+                    <div class="tabs__nav">
+                        <button class="tabs__btn tabs__btn--active" data-tab="aes">AES</button>
+                        <button class="tabs__btn" data-tab="des">DES/3DES</button>
+                        <button class="tabs__btn" data-tab="stream">Потоковые шифры</button>
+                    </div>
+                    
+                    <div class="tabs__content">
+                        <div class="tab-pane tab-pane--active" id="aes">
+                            <div class="algorithm-info">
+                                <div class="algorithm-overview">
+                                    <h3>🏆 Advanced Encryption Standard (AES)</h3>
+                                    <p>
+                                        Стандарт шифрования США с 2001 года. Блочный шифр с размером блока 128 бит 
+                                        и ключами 128, 192 или 256 бит.
+                                    </p>
+                                    
+                                    <div class="specs-grid">
+                                        <div class="spec">
+                                            <h4>Размер блока</h4>
+                                            <p>128 бит</p>
+                                        </div>
+                                        <div class="spec">
+                                            <h4>Размеры ключей</h4>
+                                            <p>128, 192, 256 бит</p>
+                                        </div>
+                                        <div class="spec">
+                                            <h4>Раунды</h4>
+                                            <p>10, 12, 14</p>
+                                        </div>
+                                        <div class="spec">
+                                            <h4>Структура</h4>
+                                            <p>Сеть подстановок-перестановок</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="aes-demo">
+                                    <h4>Демонстрация AES</h4>
+                                    <div class="demo-tool">
+                                        <div class="demo-inputs">
+                                            <div class="input-group">
+                                                <label>Исходный текст (16 символов):</label>
+                                                <input type="text" id="aes-plain" value="HELLO WORLD 1234" maxlength="16">
+                                            </div>
+                                            <div class="input-group">
+                                                <label>Ключ (16 символов):</label>
+                                                <input type="text" id="aes-key" value="SECRET KEY 123456" maxlength="16">
+                                            </div>
+                                        </div>
+                                        <div class="demo-result">
+                                            <label>Результат (hex):</label>
+                                            <input type="text" id="aes-result" readonly>
+                                        </div>
+                                        <button class="btn btn--primary" id="aes-encrypt">Зашифровать (симуляция)</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="aes-steps">
+                                    <h4>Этапы алгоритма AES</h4>
+                                    <div class="steps-list">
+                                        <div class="step">
+                                            <div class="step-number">1</div>
+                                            <div class="step-content">
+                                                <h5>SubBytes</h5>
+                                                <p>Нелинейная замена байтов через S-box</p>
+                                            </div>
+                                        </div>
+                                        <div class="step">
+                                            <div class="step-number">2</div>
+                                            <div class="step-content">
+                                                <h5>ShiftRows</h5>
+                                                <p>Циклический сдвиг строк состояния</p>
+                                            </div>
+                                        </div>
+                                        <div class="step">
+                                            <div class="step-number">3</div>
+                                            <div class="step-content">
+                                                <h5>MixColumns</h5>
+                                                <p>Перемешивание столбцов в поле Галуа</p>
+                                            </div>
+                                        </div>
+                                        <div class="step">
+                                            <div class="step-number">4</div>
+                                            <div class="step-content">
+                                                <h5>AddRoundKey</h5>
+                                                <p>XOR с раундовым ключом</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="des">
+                            <div class="algorithm-info">
+                                <h3>🗝️ Data Encryption Standard (DES)</h3>
+                                <p>
+                                    Исторический стандарт шифрования (1975-2001). Заменен на AES из-за небольшого размера ключа.
+                                </p>
+                                
+                                <div class="comparison-table">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Параметр</th>
+                                                <th>DES</th>
+                                                <th>3DES</th>
+                                                <th>AES</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Размер ключа</td>
+                                                <td>56 бит</td>
+                                                <td>112/168 бит</td>
+                                                <td>128/192/256 бит</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Размер блока</td>
+                                                <td>64 бит</td>
+                                                <td>64 бит</td>
+                                                <td>128 бит</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Безопасность</td>
+                                                <td>❌ Устарел</td>
+                                                <td>⚠️ Ограниченная</td>
+                                                <td>✅ Высокая</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="stream">
+                            <div class="algorithm-info">
+                                <h3>🌊 Потоковые шифры</h3>
+                                <p>
+                                    Шифрование по одному биту или байту за раз. Идеально для потоковых данных.
+                                </p>
+                                
+                                <div class="stream-examples">
+                                    <div class="stream-cipher">
+                                        <h4>ChaCha20</h4>
+                                        <p>Современный быстрый потоковый шифр, используется в TLS.</p>
+                                        <div class="features">
+                                            <span class="feature">256-bit ключ</span>
+                                            <span class="feature">96-bit nonce</span>
+                                            <span class="feature">Высокая скорость</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="stream-cipher">
+                                        <h4>RC4</h4>
+                                        <p>Исторический потоковый шифр, сейчас считается небезопасным.</p>
+                                        <div class="features">
+                                            <span class="feature">Переменный ключ</span>
+                                            <span class="feature">Простая реализация</span>
+                                            <span class="feature">❌ Уязвимости</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSA Demo Section -->
+        <section class="rsa-demo" id="asymmetric-details">
+            <div class="container">
+                <h2 class="section__title">Асимметричное шифрование</h2>
+                
+                <div class="rsa-explanation">
+                    <h3>🔐 RSA (Rivest-Shamir-Adleman)</h3>
+                    <p>
+                        Первый и самый известный алгоритм асимметричного шифрования. 
+                        Основан на сложности факторизации больших чисел.
+                    </p>
+                </div>
+                
+                <div class="rsa-interactive">
+                    <div class="key-generation">
+                        <h4>Генерация ключей RSA (упрощенная версия)</h4>
+                        <div class="rsa-steps">
+                            <div class="rsa-step">
+                                <label>1. Выберите два простых числа:</label>
+                                <div class="prime-inputs">
+                                    <input type="number" id="rsa-p" value="17" min="3" max="100">
+                                    <span>×</span>
+                                    <input type="number" id="rsa-q" value="19" min="3" max="100">
+                                    <span>=</span>
+                                    <span id="rsa-n">323</span>
+                                </div>
+                            </div>
+                            
+                            <div class="rsa-step">
+                                <label>2. Вычислим φ(n) = (p-1)(q-1):</label>
+                                <span id="rsa-phi">288</span>
+                            </div>
+                            
+                            <div class="rsa-step">
+                                <label>3. Выберите e (взаимно простое с φ(n)):</label>
+                                <select id="rsa-e">
+                                    <option value="5">5</option>
+                                    <option value="7">7</option>
+                                    <option value="11">11</option>
+                                    <option value="13">13</option>
+                                </select>
+                            </div>
+                            
+                            <div class="rsa-step">
+                                <label>4. Вычислим d (модульный обратный к e):</label>
+                                <span id="rsa-d">173</span>
+                            </div>
+                            
+                            <button class="btn btn--primary" id="generate-rsa-keys">Пересчитать</button>
+                        </div>
+                        
+                        <div class="rsa-keys">
+                            <div class="key-pair">
+                                <div class="public-key">
+                                    <h5>🔓 Открытый ключ</h5>
+                                    <p>(e, n) = (<span id="pub-e">5</span>, <span id="pub-n">323</span>)</p>
+                                </div>
+                                <div class="private-key">
+                                    <h5>🔒 Закрытый ключ</h5>
+                                    <p>(d, n) = (<span id="priv-d">173</span>, <span id="priv-n">323</span>)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rsa-encryption">
+                        <h4>Шифрование и дешифрование</h4>
+                        <div class="rsa-tool">
+                            <div class="input-group">
+                                <label>Сообщение (число < n):</label>
+                                <input type="number" id="rsa-message" value="42" min="1">
+                            </div>
+                            
+                            <div class="rsa-process">
+                                <div class="process-step">
+                                    <button class="btn btn--primary" id="rsa-encrypt">Зашифровать</button>
+                                    <div class="formula">
+                                        c = m<sup>e</sup> mod n
+                                    </div>
+                                    <div class="result">
+                                        Зашифрованное: <span id="rsa-ciphertext">--</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="process-step">
+                                    <button class="btn btn--secondary" id="rsa-decrypt">Дешифровать</button>
+                                    <div class="formula">
+                                        m = c<sup>d</sup> mod n
+                                    </div>
+                                    <div class="result">
+                                        Расшифрованное: <span id="rsa-plaintext">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hash Functions Section -->
+        <section class="hash-section" id="hash-details">
+            <div class="container">
+                <h2 class="section__title">Хеш-функции</h2>
+                
+                <div class="hash-demo">
+                    <h3>⚡ Интерактивная демонстрация</h3>
+                    <div class="hash-tool">
+                        <div class="input-group">
+                            <label for="hash-input">Введите текст для хеширования:</label>
+                            <textarea id="hash-input" placeholder="Любой текст..." rows="3">Hello, World!</textarea>
+                        </div>
+                        
+                        <div class="hash-algorithms">
+                            <div class="hash-result">
+                                <h4>MD5 (устарел)</h4>
+                                <div class="hash-output" id="md5-output">65a8e27d8879283831b664bd8b7f0ad4</div>
+                            </div>
+                            
+                            <div class="hash-result">
+                                <h4>SHA-1 (устарел)</h4>
+                                <div class="hash-output" id="sha1-output">0a4d55a8d778e5022fab701977c5d840bbc486d0</div>
+                            </div>
+                            
+                            <div class="hash-result">
+                                <h4>SHA-256 (рекомендуется)</h4>
+                                <div class="hash-output" id="sha256-output">dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f</div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn--primary" id="compute-hashes">Вычислить хеши</button>
+                    </div>
+                </div>
+                
+                <div class="hash-properties">
+                    <h3>Свойства криптографических хеш-функций</h3>
+                    <div class="properties-grid">
+                        <div class="property">
+                            <div class="property-icon">⚡</div>
+                            <h4>Быстрое вычисление</h4>
+                            <p>Хеш должен вычисляться быстро для любого входа</p>
+                        </div>
+                        
+                        <div class="property">
+                            <div class="property-icon">🎯</div>
+                            <h4>Детерминированность</h4>
+                            <p>Одинаковый вход всегда дает одинаковый хеш</p>
+                        </div>
+                        
+                        <div class="property">
+                            <div class="property-icon">🌊</div>
+                            <h4>Лавинный эффект</h4>
+                            <p>Малое изменение входа кардинально меняет хеш</p>
+                        </div>
+                        
+                        <div class="property">
+                            <div class="property-icon">🔒</div>
+                            <h4>Односторонность</h4>
+                            <p>По хешу невозможно восстановить исходные данные</p>
+                        </div>
+                        
+                        <div class="property">
+                            <div class="property-icon">🚫</div>
+                            <h4>Стойкость к коллизиям</h4>
+                            <p>Сложно найти два входа с одинаковым хешем</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="avalanche-demo">
+                    <h3>Демонстрация лавинного эффекта</h3>
+                    <div class="avalanche-tool">
+                        <div class="input-comparison">
+                            <div class="input-group">
+                                <label>Исходный текст:</label>
+                                <input type="text" id="avalanche-input1" value="Hello, World!">
+                                <div class="hash-preview" id="avalanche-hash1"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Измененный текст:</label>
+                                <input type="text" id="avalanche-input2" value="Hello, World?">
+                                <div class="hash-preview" id="avalanche-hash2"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="difference-analysis">
+                            <div class="diff-stats">
+                                <span>Изменено символов: <strong id="char-diff">1</strong></span>
+                                <span>Изменено битов хеша: <strong id="bit-diff">--</strong></span>
+                                <span>Процент различий: <strong id="diff-percent">--</strong>%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn--primary" id="analyze-avalanche">Анализировать</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quantum Cryptography Section -->
+        <section class="quantum-section" id="quantum-details">
+            <div class="container">
+                <h2 class="section__title">Квантовая криптография</h2>
+                
+                <div class="quantum-intro">
+                    <h3>🌐 Будущее криптографии</h3>
+                    <p>
+                        Квантовая криптография использует принципы квантовой механики для создания 
+                        теоретически абсолютно безопасных систем связи.
+                    </p>
+                </div>
+                
+                <div class="quantum-concepts">
+                    <div class="concept-grid">
+                        <div class="quantum-concept">
+                            <h4>🎯 Квантовая неопределенность</h4>
+                            <p>
+                                Невозможно точно измерить квантовое состояние, не изменив его. 
+                                Это позволяет обнаруживать попытки перехвата.
+                            </p>
+                        </div>
+                        
+                        <div class="quantum-concept">
+                            <h4>🔗 Квантовая запутанность</h4>
+                            <p>
+                                Две частицы могут быть связаны так, что измерение одной 
+                                мгновенно влияет на состояние другой.
+                            </p>
+                        </div>
+                        
+                        <div class="quantum-concept">
+                            <h4>📡 Квантовое распределение ключей</h4>
+                            <p>
+                                QKD позволяет безопасно обмениваться ключами шифрования 
+                                с гарантированным обнаружением перехвата.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bb84-protocol">
+                    <h3>Протокол BB84</h3>
+                    <div class="protocol-demo">
+                        <div class="protocol-steps">
+                            <div class="protocol-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Подготовка фотонов</h4>
+                                    <p>Алиса случайно выбирает биты и базисы для поляризации фотонов</p>
+                                    <div class="photon-demo">
+                                        <div class="photon-states">
+                                            <span class="photon-state">|↑⟩</span>
+                                            <span class="photon-state">|→⟩</span>
+                                            <span class="photon-state">|↓⟩</span>
+                                            <span class="photon-state">|↗⟩</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="protocol-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Передача</h4>
+                                    <p>Фотоны передаются по квантовому каналу к Бобу</p>
+                                </div>
+                            </div>
+                            
+                            <div class="protocol-step">
+                                                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Измерение</h4>
+                                    <p>Боб случайно выбирает базисы для измерения фотонов</p>
+                                </div>
+                            </div>
+                            
+                            <div class="protocol-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Сравнение базисов</h4>
+                                    <p>По публичному каналу сравниваются использованные базисы</p>
+                                </div>
+                            </div>
+                            
+                            <div class="protocol-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Формирование ключа</h4>
+                                    <p>Оставляются только биты, измеренные в правильных базисах</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quantum-threats">
+                    <h3>Квантовые угрозы</h3>
+                    <div class="threats-grid">
+                        <div class="threat">
+                            <h4>⚠️ Алгоритм Шора</h4>
+                            <p>
+                                Квантовый алгоритм для факторизации, который сделает RSA уязвимым 
+                                при появлении достаточно мощных квантовых компьютеров.
+                            </p>
+                        </div>
+                        
+                        <div class="threat">
+                            <h4>🔍 Алгоритм Гровера</h4>
+                            <p>
+                                Ускоряет поиск в неструктурированных базах данных, 
+                                эффективно уменьшая длину симметричных ключей вдвое.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="post-quantum">
+                    <h3>Пост-квантовая криптография</h3>
+                    <p>
+                        Алгоритмы, которые останутся безопасными даже при наличии квантовых компьютеров:
+                    </p>
+                    
+                    <div class="pq-algorithms">
+                        <div class="pq-algorithm">
+                            <h4>Решетчатая криптография</h4>
+                            <p>Основана на задачах поиска коротких векторов в решетках</p>
+                            <div class="examples">NTRU, CRYSTALS-Kyber</div>
+                        </div>
+                        
+                        <div class="pq-algorithm">
+                            <h4>Кодовая криптография</h4>
+                            <p>Использует теорию кодирования с исправлением ошибок</p>
+                            <div class="examples">McEliece, BIKE</div>
+                        </div>
+                        
+                        <div class="pq-algorithm">
+                            <h4>Многомерная криптография</h4>
+                            <p>Основана на решении систем полиномиальных уравнений</p>
+                            <div class="examples">Rainbow, GeMSS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applications Section -->
+        <section class="applications">
+            <div class="container">
+                <h2 class="section__title">Применение в реальном мире</h2>
+                
+                <div class="applications-grid">
+                    <div class="application">
+                        <div class="app-icon">🌐</div>
+                        <h3>HTTPS/TLS</h3>
+                        <p>Защита веб-трафика комбинацией RSA/ECDSA для обмена ключами и AES для шифрования данных</p>
+                        <div class="tech-stack">
+                            <span class="tech">RSA</span>
+                            <span class="tech">AES</span>
+                            <span class="tech">SHA-256</span>
+                        </div>
+                    </div>
+                    
+                    <div class="application">
+                        <div class="app-icon">💳</div>
+                        <h3>Банковские системы</h3>
+                        <p>Защита финансовых транзакций и данных банковских карт</p>
+                        <div class="tech-stack">
+                            <span class="tech">3DES</span>
+                            <span class="tech">AES</span>
+                            <span class="tech">PKI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="application">
+                        <div class="app-icon">📱</div>
+                        <h3>Мессенджеры</h3>
+                        <p>End-to-end шифрование сообщений в WhatsApp, Signal, Telegram</p>
+                        <div class="tech-stack">
+                            <span class="tech">Signal Protocol</span>
+                            <span class="tech">Double Ratchet</span>
+                            <span class="tech">ChaCha20</span>
+                        </div>
+                    </div>
+                    
+                    <div class="application">
+                        <div class="app-icon">₿</div>
+                        <h3>Блокчейн</h3>
+                        <p>Криптографические хеши и цифровые подписи в криптовалютах</p>
+                        <div class="tech-stack">
+                            <span class="tech">SHA-256</span>
+                            <span class="tech">ECDSA</span>
+                            <span class="tech">Merkle Trees</span>
+                        </div>
+                    </div>
+                    
+                    <div class="application">
+                        <div class="app-icon">🔐</div>
+                        <h3>VPN</h3>
+                        <p>Создание защищенных туннелей для интернет-соединений</p>
+                        <div class="tech-stack">
+                            <span class="tech">IPSec</span>
+                            <span class="tech">OpenVPN</span>
+                            <span class="tech">WireGuard</span>
+                        </div>
+                    </div>
+                    
+                    <div class="application">
+                        <div class="app-icon">🗂️</div>
+                        <h3>Файловое шифрование</h3>
+                        <p>Защита файлов и дисков от несанкционированного доступа</p>
+                        <div class="tech-stack">
+                            <span class="tech">BitLocker</span>
+                            <span class="tech">FileVault</span>
+                            <span class="tech">LUKS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section class="page-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="vigenere.html" class="nav-link nav-link--prev">
+                        ← Шифр Виженера
+                    </a>
+                    <a href="history.html" class="nav-link nav-link--next">
+                        История криптографии →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3>🔐 CryptoLab</h3>
+                    <p>Изучайте криптографию интерактивно</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="caesar.html">Шифр Цезаря</a></li>
+                        <li><a href="vigenere.html">Шифр Виженера</a></li>
+                        <li><a href="modern.html">Современные шифры</a></li>
+                        <li><a href="history.html">История</a></li>
+                    </ul>
+                </div>
+                <div class="footer__info">
+                    <h4>Информация</h4>
+                    <p>Образовательный проект для изучения основ криптографии и шифрования.</p>
+                    <p>&copy; 2024 CryptoLab. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoLab - Мир Шифров</title>
+    <meta name="description" content="Изучайте классические и современные шифры. Интерактивные инструменты для шифрования и дешифрования.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__brand">
+                    <h1 class="logo">🔐 CryptoLab</h1>
+                </div>
+                
+                <button class="nav__toggle" aria-label="Открыть меню">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                
+                <ul class="nav__menu">
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link nav__link--active">Главная</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="caesar.html" class="nav__link">Цезарь</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="vigenere.html" class="nav__link">Виженер</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="modern.html" class="nav__link">Современные</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="history.html" class="nav__link">История</a>
+                    </li>
+                    <li class="nav__item">
+                        <button class="theme-toggle" aria-label="Переключить тему">
+                            <span class="theme-toggle__icon">🌙</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero__container">
+                <div class="hero__content">
+                    <h1 class="hero__title">
+                        Добро пожаловать в мир
+                        <span class="hero__accent">криптографии</span>
+                    </h1>
+                    <p class="hero__description">
+                        Изучайте тайны шифрования от древних методов до современных алгоритмов. 
+                        Практикуйтесь с интерактивными инструментами и откройте для себя увлекательный мир защиты информации.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="caesar.html" class="btn btn--primary">Начать изучение</a>
+                        <a href="history.html" class="btn btn--secondary">История шифров</a>
+                    </div>
+                </div>
+                
+                <div class="hero__visual">
+                    <div class="cipher-demo">
+                        <div class="cipher-demo__text" id="demo-text">HELLO WORLD</div>
+                        <div class="cipher-demo__arrow">↓</div>
+                        <div class="cipher-demo__result" id="demo-result">KHOOR ZRUOG</div>
+                        <div class="cipher-demo__label">Шифр Цезаря (сдвиг: 3)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Slider -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section__title">Изучайте различные типы шифров</h2>
+                
+                <div class="slider">
+                    <div class="slider__container">
+                        <div class="slider__slides" id="slider-slides">
+                            <div class="slide slide--active">
+                                <div class="slide__content">
+                                    <div class="slide__icon">🏛️</div>
+                                    <h3 class="slide__title">Классические шифры</h3>
+                                    <p class="slide__description">
+                                        Изучите шифры Цезаря, Виженера и другие исторические методы шифрования, 
+                                        которые использовались веками для защиты секретной информации.
+                                    </p>
+                                    <a href="caesar.html" class="slide__link">Подробнее →</a>
+                                </div>
+                            </div>
+                            
+                            <div class="slide">
+                                <div class="slide__content">
+                                    <div class="slide__icon">🔬</div>
+                                    <h3 class="slide__title">Современные алгоритмы</h3>
+                                    <p class="slide__description">
+                                        Познакомьтесь с современными методами шифрования: AES, RSA, 
+                                        и узнайте, как они защищают нашу цифровую жизнь.
+                                    </p>
+                                    <a href="modern.html" class="slide__link">Изучить →</a>
+                                </div>
+                            </div>
+                            
+                            <div class="slide">
+                                <div class="slide__content">
+                                    <div class="slide__icon">🎮</div>
+                                    <h3 class="slide__title">Интерактивные инструменты</h3>
+                                    <p class="slide__description">
+                                        Практикуйтесь с нашими интерактивными инструментами для шифрования 
+                                        и дешифрования текста в режиме реального времени.
+                                    </p>
+                                    <a href="vigenere.html" class="slide__link">Попробовать →</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="slider__controls">
+                            <button class="slider__btn slider__btn--prev" id="slider-prev" aria-label="Предыдущий слайд">
+                                <span>‹</span>
+                            </button>
+                            <button class="slider__btn slider__btn--next" id="slider-next" aria-label="Следующий слайд">
+                                <span>›</span>
+                            </button>
+                        </div>
+                        
+                        <div class="slider__indicators" id="slider-indicators">
+                            <button class="slider__indicator slider__indicator--active" data-slide="0"></button>
+                            <button class="slider__indicator" data-slide="1"></button>
+                            <button class="slider__indicator" data-slide="2"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Tabs Section -->
+        <section class="learn">
+            <div class="container">
+                <h2 class="section__title">Быстрое изучение</h2>
+                
+                <div class="tabs">
+                    <div class="tabs__nav">
+                        <button class="tabs__btn tabs__btn--active" data-tab="basics">Основы</button>
+                        <button class="tabs__btn" data-tab="practice">Практика</button>
+                        <button class="tabs__btn" data-tab="advanced">Продвинутые</button>
+                    </div>
+                    
+                    <div class="tabs__content">
+                        <div class="tab-pane tab-pane--active" id="basics">
+                            <div class="tab-pane__content">
+                                <h3>Основы криптографии</h3>
+                                <p>Криптография — это наука о методах обеспечения конфиденциальности, целостности данных и аутентификации.</p>
+                                <div class="concepts">
+                                    <div class="concept">
+                                        <h4>🔤 Шифрование</h4>
+                                        <p>Процесс преобразования читаемого текста в зашифрованный.</p>
+                                    </div>
+                                    <div class="concept">
+                                        <h4>🔑 Ключ</h4>
+                                        <p>Секретная информация, используемая для шифрования и дешифрования.</p>
+                                    </div>
+                                    <div class="concept">
+                                        <h4>🛡️ Дешифрование</h4>
+                                        <p>Процесс восстановления исходного текста из зашифрованного.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="practice">
+                            <div class="tab-pane__content">
+                                <h3>Практические задания</h3>
+                                <p>Попробуйте расшифровать эти сообщения:</p>
+                                <div class="exercises">
+                                    <div class="exercise">
+                                        <div class="exercise__title">Шифр Цезаря (сдвиг 5):</div>
+                                        <div class="exercise__cipher">MJQQT BTWQI</div>
+                                        <details class="exercise__solution">
+                                            <summary>Показать ответ</summary>
+                                            <p>HELLO WORLD</p>
+                                        </details>
+                                    </div>
+                                    <div class="exercise">
+                                        <div class="exercise__title">Атбаш:</div>
+                                        <div class="exercise__cipher">XIBKGLTIZKSB</div>
+                                        <details class="exercise__solution">
+                                            <summary>Показать ответ</summary>
+                                            <p>CRYPTOGRAPHY</p>
+                                        </details>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="advanced">
+                            <div class="tab-pane__content">
+                                <h3>Продвинутые темы</h3>
+                                <p>Углубленное изучение современных методов шифрования:</p>
+                                <div class="advanced-topics">
+                                    <div class="topic">
+                                        <h4>🔐 Асимметричное шифрование</h4>
+                                        <p>RSA, ECC - шифрование с открытым ключом</p>
+                                    </div>
+                                    <div class="topic">
+                                        <h4>⚡ Хеш-функции</h4>
+                                        <p>SHA-256, MD5 - обеспечение целостности данных</p>
+                                    </div>
+                                    <div class="topic">
+                                        <h4>🌐 Квантовая криптография</h4>
+                                        <p>Будущее защиты информации</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Access Cards -->
+        <section class="quick-access">
+            <div class="container">
+                <h2 class="section__title">Быстрый доступ к инструментам</h2>
+                <div class="cards">
+                    <div class="card">
+                        <div class="card__icon">🏛️</div>
+                        <h3 class="card__title">Шифр Цезаря</h3>
+                        <p class="card__description">Классический шифр замещения с фиксированным сдвигом алфавита.</p>
+                        <a href="caesar.html" class="card__link">Попробовать</a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__icon">🎭</div>
+                        <h3 class="card__title">Шифр Виженера</h3>
+                        <p class="card__description">Полиалфавитный шифр с использованием ключевого слова.</p>
+                        <a href="vigenere.html" class="card__link">Изучить</a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__icon">⚡</div>
+                        <h3 class="card__title">Современные алгоритмы</h3>
+                        <p class="card__description">AES, RSA и другие современные методы шифрования.</p>
+                        <a href="modern.html" class="card__link">Исследовать</a>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__icon">📚</div>
+                        <h3 class="card__title">История криптографии</h3>
+                        <p class="card__description">От древних времен до наших дней.</p>
+                        <a href="history.html" class="card__link">Читать</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3>🔐 CryptoLab</h3>
+                    <p>Изучайте криптографию интерактивно</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="caesar.html">Шифр Цезаря</a></li>
+                        <li><a href="vigenere.html">Шифр Виженера</a></li>
+                        <li><a href="modern.html">Современные шифры</a></li>
+                        <li><a href="history.html">История</a></li>
+                    </ul>
+                </div>
+                <div class="footer__info">
+                    <h4>Информация</h4>
+                    <p>Образовательный проект для изучения основ криптографии и шифрования.</p>
+                    <p>&copy; 2024 CryptoLab. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

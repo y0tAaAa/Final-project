@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шифр Виженера - CryptoLab</title>
+    <meta name="description" content="Изучите полиалфавитный шифр Виженера с интерактивными инструментами для шифрования и дешифрования.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__brand">
+                    <h1 class="logo">🔐 CryptoLab</h1>
+                </div>
+                
+                <button class="nav__toggle" aria-label="Открыть меню">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                
+                <ul class="nav__menu">
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link">Главная</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="caesar.html" class="nav__link">Цезарь</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="vigenere.html" class="nav__link nav__link--active">Виженер</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="modern.html" class="nav__link">Современные</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="history.html" class="nav__link">История</a>
+                    </li>
+                    <li class="nav__item">
+                        <button class="theme-toggle" aria-label="Переключить тему">
+                            <span class="theme-toggle__icon">🌙</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__content">
+                    <div class="page-hero__breadcrumb">
+                        <a href="index.html">Главная</a> / <span>Шифр Виженера</span>
+                    </div>
+                    <h1 class="page-hero__title">🎭 Шифр Виженера</h1>
+                    <p class="page-hero__description">
+                        Полиалфавитный шифр замещения, использующий ключевое слово для определения сдвига каждой буквы. 
+                        Более сложен для взлома, чем простые шифры замещения.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Tool -->
+        <section class="cipher-tool">
+            <div class="container">
+                <h2 class="section__title">Интерактивный инструмент</h2>
+                
+                <div class="tool">
+                    <div class="tool__controls">
+                        <div class="control-group">
+                            <label for="vigenere-mode" class="control-label">Режим:</label>
+                            <div class="radio-group">
+                                <input type="radio" id="v-encrypt" name="vigenere-mode" value="encrypt" checked>
+                                <label for="v-encrypt" class="radio-label">Шифрование</label>
+                                <input type="radio" id="v-decrypt" name="vigenere-mode" value="decrypt">
+                                <label for="v-decrypt" class="radio-label">Дешифрование</label>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="vigenere-key" class="control-label">Ключевое слово:</label>
+                            <input 
+                                type="text" 
+                                id="vigenere-key" 
+                                class="key-input" 
+                                placeholder="Введите ключ (например: CRYPTO)" 
+                                value="CRYPTO"
+                                maxlength="50"
+                            >
+                            <div class="key-info">
+                                <span class="key-length">Длина ключа: <span id="key-length">6</span></span>
+                                <button class="btn btn--small" id="generate-key">Случайный ключ</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tool__workspace">
+                        <div class="input-group">
+                            <label for="v-input-text" class="input-label">Исходный текст:</label>
+                            <textarea 
+                                id="v-input-text" 
+                                class="tool-textarea" 
+                                placeholder="Введите текст для шифрования..."
+                                rows="4"
+                            >HELLO WORLD</textarea>
+                        </div>
+                        
+                        <div class="transform-indicator">
+                            <div class="transform-arrow">↓</div>
+                            <div class="transform-label">Шифр Виженера (ключ: <span id="display-key">CRYPTO</span>)</div>
+                            <div class="key-mapping" id="key-mapping"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="v-output-text" class="input-label">Результат:</label>
+                            <textarea 
+                                id="v-output-text" 
+                                class="tool-textarea" 
+                                readonly
+                                rows="4"
+                            >JINQS YSQNH</textarea>
+                            <button class="copy-btn" id="v-copy-result" aria-label="Копировать результат">📋</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool__actions">
+                        <button class="btn btn--primary" id="v-process-text">Обработать</button>
+                        <button class="btn btn--secondary" id="v-clear-text">Очистить</button>
+                        <button class="btn btn--secondary" id="v-swap-text">Поменять местами</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vigenere Square -->
+        <section class="vigenere-square-section">
+            <div class="container">
+                <h2 class="section__title">Квадрат Виженера</h2>
+                <p class="section__description">
+                    Таблица для ручного шифрования и дешифрования. Найдите пересечение строки (ключ) и столбца (исходная буква).
+                </p>
+                
+                <div class="vigenere-square-container">
+                    <div class="square-wrapper">
+                        <table class="vigenere-square" id="vigenere-square">
+                            <thead>
+                                <tr>
+                                    <th class="square-corner">⭩</th>
+                                    <!-- Alphabet headers will be generated by JS -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Square content will be generated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="square-controls">
+                        <div class="highlight-controls">
+                            <label for="highlight-key">Выделить ключ:</label>
+                            <input type="text" id="highlight-key" placeholder="Введите букву ключа" maxlength="1">
+                        </div>
+                        <div class="highlight-controls">
+                            <label for="highlight-plain">Выделить исходную:</label>
+                            <input type="text" id="highlight-plain" placeholder="Введите исходную букву" maxlength="1">
+                        </div>
+                        <button class="btn btn--secondary" id="clear-highlights">Очистить выделение</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theory Section -->
+        <section class="theory">
+            <div class="container">
+                <div class="theory-grid">
+                    <div class="theory__content">
+                        <h2 class="section__title">Как работает шифр Виженера</h2>
+                        
+                        <div class="theory__block">
+                            <h3>📚 Принцип работы</h3>
+                            <p>
+                                Шифр Виженера использует ключевое слово для определения сдвига каждой буквы. 
+                                Ключ повторяется по длине сообщения:
+                            </p>
+                            <div class="example-encryption">
+                                <div class="step">
+                                    <span class="label">Сообщение:</span>
+                                    <span class="text">H E L L O   W O R L D</span>
+                                </div>
+                                <div class="step">
+                                    <span class="label">Ключ:</span>
+                                    <span class="text">C R Y P T   C R Y P T</span>
+                                </div>
+                                <div class="step">
+                                    <span class="label">Результат:</span>
+                                    <span class="text">J V J A H   Y F P B W</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="theory__block">
+                            <h3>🔢 Математическая формула</h3>
+                            <div class="formula">
+                                <p><strong>Шифрование:</strong> C<sub>i</sub> = (P<sub>i</sub> + K<sub>i mod m</sub>) mod 26</p>
+                                <p><strong>Дешифрование:</strong> P<sub>i</sub> = (C<sub>i</sub> - K<sub>i mod m</sub>) mod 26</p>
+                                <p>где <em>P</em> - исходный текст, <em>C</em> - зашифрованный, <em>K</em> - ключ, <em>m</em> - длина ключа</p>
+                            </div>
+                        </div>
+                        
+                        <div class="theory__block">
+                            <h3>💡 Преимущества и недостатки</h3>
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h4>✅ Преимущества:</h4>
+                                    <ul>
+                                        <li>Устойчив к частотному анализу</li>
+                                        <li>Простой в реализации</li>
+                                        <li>Переменная стойкость (зависит от ключа)</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h4>❌ Недостатки:</h4>
+                                    <ul>
+                                        <li>Уязвим к анализу по методу Касисски</li>
+                                        <li>Требует безопасной передачи ключа</li>
+                                        <li>Повторяющиеся ключи создают уязвимости</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theory__visual">
+                        <div class="encryption-demo">
+                            <h3>Пошаговое шифрование</h3>
+                            <div class="demo-container">
+                                <div class="demo-step">
+                                    <div class="demo-input">
+                                        <label>Исходная буква:</label>
+                                        <input type="text" id="demo-plain" maxlength="1" value="H">
+                                    </div>
+                                    <div class="demo-input">
+                                        <label>Буква ключа:</label>
+                                        <input type="text" id="demo-key-char" maxlength="1" value="C">
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-calculation">
+                                    <div class="calc-step">
+                                        <span>H (7) + C (2) = </span>
+                                        <span class="result" id="demo-result-char">J (9)</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="demo-explanation">
+                                    <p>
+                                        Позиция H в алфавите: 7<br>
+                                        Позиция C в алфавите: 2<br>
+                                        (7 + 2) mod 26 = 9 = J
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="frequency-analysis">
+                            <h3>Частотный анализ</h3>
+                            <canvas id="frequency-chart" width="300" height="200"></canvas>
+                            <p class="chart-description">
+                                Шифр Виженера маскирует частоты букв, делая взлом сложнее
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section class="examples">
+            <div class="container">
+                <h2 class="section__title">Примеры и упражнения</h2>
+                
+                <div class="tabs">
+                    <div class="tabs__nav">
+                        <button class="tabs__btn tabs__btn--active" data-tab="v-examples">Примеры</button>
+                        <button class="tabs__btn" data-tab="v-exercises">Упражнения</button>
+                        <button class="tabs__btn" data-tab="v-cryptanalysis">Криптоанализ</button>
+                    </div>
+                    
+                    <div class="tabs__content">
+                        <div class="tab-pane tab-pane--active" id="v-examples">
+                            <div class="examples-grid">
+                                <div class="example">
+                                    <h4>Пример 1: Простой ключ</h4>
+                                    <p><strong>Ключ:</strong> KEY</p>
+                                    <p><strong>Исходный:</strong> ATTACKATDAWN</p>
+                                    <p><strong>Зашифрованный:</strong> KLKKSQUOPGXV</p>
+                                    <details>
+                                        <summary>Показать процесс</summary>
+                                        <div class="process">
+                                            <p>A + K = K, T + E = X, T + Y = R...</p>
+                                        </div>
+                                    </details>
+                                </div>
+                                
+                                <div class="example">
+                                    <h4>Пример 2: Длинный ключ</h4>
+                                    <p><strong>Ключ:</strong> CRYPTOGRAPHY</p>
+                                    <p><strong>Исходный:</strong> HELLO</p>
+                                    <p><strong>Зашифрованный:</strong> JINQS</p>
+                                </div>
+                                
+                                <div class="example">
+                                    <h4>Пример 3: С пробелами</h4>
+                                    <p><strong>Ключ:</strong> SECRET</p>
+                                    <p><strong>Исходный:</strong> MEET ME AT MIDNIGHT</p>
+                                    <p><strong>Зашифрованный:</strong> EGMX GE KX EOPTGKLX</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="v-exercises">
+                            <div class="exercises">
+                                <div class="exercise">
+                                    <h4>Упражнение 1</h4>
+                                    <p>Расшифруйте сообщение (ключ: LOVE):</p>
+                                    <p class="cipher-text">XSRR JSZM</p>
+                                    <details class="solution">
+                                        <summary>Показать ответ</summary>
+                                        <p><strong>Ответ:</strong> MEET HERE</p>
+                                    </details>
+                                </div>
+                                
+                                <div class="exercise">
+                                    <h4>Упражнение 2</h4>
+                                    <p>Зашифруйте сообщение (ключ: MAGIC):</p>
+                                    <p class="plain-text">CIPHER</p>
+                                    <details class="solution">
+                                        <summary>Показать ответ</summary>
+                                        <p><strong>Ответ:</strong> OLDSMV</p>
+                                    </details>
+                                </div>
+                                
+                                <div class="exercise">
+                                    <h4>Упражнение 3</h4>
+                                    <p>Найдите ключ (подсказка: ключ из 4 букв):</p>
+                                    <p class="cipher-text">RIJVS PZDJR DLAKU</p>
+                                    <p class="hint">Исходное сообщение начинается с "THIS IS"</p>
+                                    <details class="solution">
+                                        <summary>Показать ответ</summary>
+                                        <p><strong>Ответ:</strong> Ключ: YEAR</p>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane" id="v-cryptanalysis">
+                            <div class="cryptanalysis-content">
+                                <h3>Методы взлома шифра Виженера</h3>
+                                
+                                <div class="method">
+                                    <h4>1. Метод Касисски (1863)</h4>
+                                    <p>
+                                        Поиск повторяющихся последовательностей в зашифрованном тексте 
+                                        для определения возможной длины ключа.
+                                    </p>
+                                    <div class="example-analysis">
+                                        <p><strong>Зашифрованный текст:</strong> QPWKALVRXCQZIKGRBPFAEOMFLJMSDZVDHXCXJYEBIMTRQWNMEAIZRVKCVKVLXNEICFZPZCZZHKMLVZVZIZRRQWDKECHOSNYXXLSPMYKVQXJTDCIOMEEXDQVSRXLRLKZHOV</p>
+                                        <p><strong>Повторения:</strong> "VLX" встречается на позициях 29 и 53 (расстояние: 24 = 2³ × 3)</p>
+                                        <p><strong>Вывод:</strong> Длина ключа вероятно 2, 3, 4, 6, 8, 12 или 24</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="method">
+                                    <h4>2. Индекс совпадений</h4>
+                                    <p>
+                                        Статистический метод для определения длины ключа на основе 
+                                        частотного распределения букв.
+                                    </p>
+                                </div>
+                                
+                                <div class="method">
+                                    <h4>3. Частотный анализ</h4>
+                                    <p>
+                                        После определения длины ключа каждая позиция анализируется 
+                                        как простой шифр замещения.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section class="page-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="caesar.html" class="nav-link nav-link--prev">
+                        ← Шифр Цезаря
+                    </a>
+                    <a href="modern.html" class="nav-link nav-link--next">
+                        Современные шифры →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3>🔐 CryptoLab</h3>
+                    <p>Изучайте криптографию интерактивно</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="caesar.html">Шифр Цезаря</a></li>
+                        <li><a href="vigenere.html">Шифр Виженера</a></li>
+                        <li><a href="modern.html">Современные шифры</a></li>
+                        <li><a href="history.html">История</a></li>
+                    </ul>
+                </div>
+                <div class="footer__info">
+                    <h4>Информация</h4>
+                    <p>Образовательный проект для изучения основ криптографии и шифрования.</p>
+                    <p>&copy; 2024 CryptoLab. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

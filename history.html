@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История криптографии - CryptoLab</title>
+    <meta name="description" content="Путешествие через историю криптографии: от древних шифров до современных алгоритмов и квантовых технологий.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__brand">
+                    <h1 class="logo">🔐 CryptoLab</h1>
+                </div>
+                
+                <button class="nav__toggle" aria-label="Открыть меню">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                
+                <ul class="nav__menu">
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link">Главная</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="caesar.html" class="nav__link">Цезарь</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="vigenere.html" class="nav__link">Виженер</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="modern.html" class="nav__link">Современные</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="history.html" class="nav__link nav__link--active">История</a>
+                    </li>
+                    <li class="nav__item">
+                        <button class="theme-toggle" aria-label="Переключить тему">
+                            <span class="theme-toggle__icon">🌙</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero__content">
+                    <div class="page-hero__breadcrumb">
+                        <a href="index.html">Главная</a> / <span>История криптографии</span>
+                    </div>
+                    <h1 class="page-hero__title">📚 История криптографии</h1>
+                    <p class="page-hero__description">
+                        Путешествие длиной в тысячелетия: от древних скиталов и шифра Цезаря 
+                        до квантовой криптографии и постквантовых алгоритмов будущего.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Navigation -->
+        <section class="timeline-nav">
+            <div class="container">
+                <div class="periods-selector">
+                    <button class="period-btn period-btn--active" data-period="ancient">
+                        🏛️ Древность
+                    </button>
+                    <button class="period-btn" data-period="middle">
+                        🏰 Средние века
+                    </button>
+                    <button class="period-btn" data-period="renaissance">
+                        🎨 Возрождение
+                    </button>
+                    <button class="period-btn" data-period="industrial">
+                        ⚙️ Индустриальная эра
+                    </button>
+                    <button class="period-btn" data-period="modern">
+                        💻 Компьютерная эра
+                    </button>
+                    <button class="period-btn" data-period="quantum">
+                        🌐 Квантовое будущее
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Content -->
+        <section class="timeline-content">
+            <div class="container">
+                <!-- Ancient Period -->
+                <div class="period-section period-section--active" id="ancient">
+                    <h2 class="period-title">🏛️ Древний мир (до 476 н.э.)</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1900 до н.э.</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Скитала спартанцев</h3>
+                                <p>
+                                    Первый известный военный шифр. Сообщение писалось на кожаной ленте, 
+                                    намотанной на деревянную палку определенной толщины.
+                                </p>
+                                <div class="artifact">
+                                    <div class="artifact-visual">📜</div>
+                                    <div class="artifact-description">
+                                        <strong>Принцип:</strong> Транспозиционный шифр<br>
+                                        <strong>Ключ:</strong> Диаметр скиталы
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">487 до н.э.</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Гистией и восковые таблички</h3>
+                                <p>
+                                    Греческий тиран Гистией писал сообщения на деревянной основе табличек, 
+                                    затем покрывал их воском и писал безобидный текст сверху.
+                                </p>
+                                <div class="innovation">
+                                    <span class="innovation-tag">Стеганография</span>
+                                    <span class="innovation-desc">Сокрытие факта существования сообщения</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">50 до н.э.</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Шифр Цезаря</h3>
+                                <p>
+                                    Юлий Цезарь использовал простой шифр замещения для защиты военных сообщений. 
+                                    Каждая буква заменялась на букву, стоящую на 3 позиции дальше в алфавите.
+                                </p>
+                                <div class="example-cipher">
+                                    <div class="cipher-demo-small">
+                                        <div>VENI VIDI VICI</div>
+                                        <div class="arrow">↓</div>
+                                        <div>YHQL YLGL YLFL</div>
+                                    </div>
+                                </div>
+                                <blockquote>
+                                    "Цезарь также составлял письма тайнописью, изменяя порядок букв так, 
+                                    что нельзя было понять ни одного слова" - Светоний
+                                </blockquote>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">200 н.э.</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Квадрат Полибия</h3>
+                                <p>
+                                    Греческий историк Полибий создал систему кодирования букв 
+                                    с помощью пар чисел, используя квадрат 5×5.
+                                </p>
+                                <div class="polybius-square">
+                                    <table>
+                                        <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+                                        <tr><th>1</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr>
+                                        <tr><th>2</th><td>F</td><td>G</td><td>H</td><td>I/J</td><td>K</td></tr>
+                                        <tr><th>3</th><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td></tr>
+                                        <tr><th>4</th><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td></tr>
+                                        <tr><th>5</th><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Ages Period -->
+                <div class="period-section" id="middle">
+                    <h2 class="period-title">🏰 Средние века (476-1453)</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">855</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Рукопись Аль-Кинди</h3>
+                                <p>
+                                    Арабский ученый Аль-Кинди написал первый трактат по криптоанализу 
+                                    "О расшифровке криптографических сообщений", описав частотный анализ.
+                                </p>
+                                <div class="breakthrough">
+                                    <span class="breakthrough-icon">🔍</span>
+                                    <div class="breakthrough-text">
+                                        <strong>Революция:</strong> Первое научное описание взлома шифров
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1200</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Тайнопись монахов</h3>
+                                <p>
+                                    Средневековые монахи разработали различные системы тайнописи 
+                                    для защиты религиозных текстов и корреспонденции.
+                                </p>
+                                <div class="medieval-ciphers">
+                                    <div class="cipher-type">
+                                        <h4>Атбаш</h4>
+                                        <p>Замена первой буквы алфавита на последнюю, второй на предпоследнюю и т.д.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1379</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Габриэль де Лавинд</h3>
+                                <p>
+                                    Французский дипломат создал первую криптографическую систему 
+                                    с использованием номенклатуры (кодовых слов).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Renaissance Period -->
+                <div class="period-section" id="renaissance">
+                    <h2 class="period-title">🎨 Эпоха Возрождения (1453-1600)</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1466</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Леон Баттиста Альберти</h3>
+                                <p>
+                                    Итальянский ученый создал первый полиалфавитный шифр и изобрел шифровальный диск. 
+                                    Его считают "отцом западной криптологии".
+                                </p>
+                                <div class="alberti-innovations">
+                                    <div class="innovation-item">
+                                        <span class="innovation-icon">⚙️</span>
+                                        <span>Шифровальный диск</span>
+                                    </div>
+                                    <div class="innovation-item">
+                                        <span class="innovation-icon">🔄</span>
+                                        <span>Полиалфавитное шифрование</span>
+                                    </div>
+                                    <div class="innovation-item">
+                                        <span class="innovation-icon">🔑</span>
+                                        <span>Концепция смены ключей</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1518</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Иоганн Тритемий</h3>
+                                <p>
+                                    Немецкий аббат написал "Полиграфию" - первую печатную книгу о криптографии. 
+                                    Описал квадрат Тритемия для полиалфавитного шифрования.
+                                </p>
+                                <div class="trithemius-square">
+                                    <div class="square-preview">
+                                        <div class="square-row">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                                        <div class="square-row">BCDEFGHIJKLMNOPQRSTUVWXYZA</div>
+                                        <div class="square-row">CDEFGHIJKLMNOPQRSTUVWXYZAB</div>
+                                        <div class="square-row">...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1553</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Джованни Баттиста Беллазо</h3>
+                                <p>
+                                    Итальянский криптограф впервые описал использование ключевого слова 
+                                    для полиалфавитного шифрования (позже названного шифром Виженера).
+                                </p>
+                                <div class="bellaso-contribution">
+                                    <h4>Ключевое нововведение:</h4>
+                                    <p>Использование запоминающегося слова или фразы в качестве ключа</p>
+                                    <div class="example">
+                                        <strong>Ключ:</strong> AMORE (любовь)<br>
+                                        <strong>Применение:</strong> Повторение ключа по длине сообщения
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1586</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Шифр Бэбингтона</h3>
+                                <p>
+                                    Заговор против королевы Елизаветы I был раскрыт благодаря 
+                                    расшифровке перехваченных сообщений Томасом Фелиппесом.
+                                </p>
+                                <div class="historical-impact">
+                                    <span class="impact-icon">👑</span>
+                                    <span>Первый случай казни на основе криптоанализа</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Industrial Era -->
+                <div class="period-section" id="industrial">
+                    <h2 class="period-title">⚙️ Индустриальная эра (1750-1945)</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1863</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Метод Касисски</h3>
+                                <p>
+                                    Прусский офицер Фридрих Касисски опубликовал метод взлома 
+                                    полиалфавитных шифров, разрушив миф о "невзламываемости" шифра Виженера.
+                                </p>
+                                <div class="kasiski-method">
+                                    <h4>Принцип метода:</h4>
+                                    <ol>
+                                        <li>Поиск повторяющихся последовательностей в тексте</li>
+                                        <li>Измерение расстояний между повторениями</li>
+                                        <li>Нахождение НОД для определения длины ключа</li>
+                                        <li>Частотный анализ для каждой позиции ключа</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1883</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Принцип Керкгоффса</h3>
+                                <p>
+                                    Огюст Керкгоффс сформулировал фундаментальные принципы криптографии, 
+                                    включая знаменитое правило: "Система должна оставаться безопасной, 
+                                    даже если всё о ней известно, кроме ключа".
+                                </p>
+                                <div class="kerckhoffs-principles">
+                                    <h4>6 принципов Керкгоффса:</h4>
+                                    <ul>
+                                        <li>Система должна быть неразрешимой на практике</li>
+                                        <li>Компрометация системы не должна причинять неудобств</li>
+                                        <li>Ключ должен запоминаться без записей</li>
+                                        <li>Шифртексты должны передаваться по телеграфу</li>
+                                        <li>Аппарат должен быть портативным</li>
+                                        <li>Система должна быть простой в использовании</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1918</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Шифровальная машина ADFGVX</h3>
+                                <p>
+                                    Германская шифровальная система времен Первой мировой войны, 
+                                    сочетавшая замещение и транспозицию.
+                                </p>
+                                <div class="adfgvx-explanation">
+                                    <h4>Особенности ADFGVX:</h4>
+                                    <ul>
+                                        <li>Использование только букв A, D, F, G, V, X</li>
+                                        <li>Двойное шифрование: замещение + транспозиция</li>
+                                        <li>Устойчивость к радиопомехам</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1919</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Машина Энигма</h3>
+                                <p>
+                                    Артур Шербиус запатентовал роторную шифровальную машину Энигма, 
+                                    которая стала основой немецкой криптографии во Второй мировой войне.
+                                </p>
+                                <div class="enigma-details">
+                                    <div class="enigma-components">
+                                        <h4>Компоненты Энигмы:</h4>
+                                        <div class="component">
+                                            <span class="component-icon">⚙️</span>
+                                            <span>3-4 ротора с различной проводкой</span>
+                                        </div>
+                                        <div class="component">
+                                            <span class="component-icon">🔄</span>
+                                            <span>Рефлектор для обратного прохода</span>
+                                        </div>
+                                        <div class="component">
+                                            <span class="component-icon">🔌</span>
+                                            <span>Коммутационная панель</span>
+                                        </div>
+                                    </div>
+                                    <div class="enigma-strength">
+                                        <h4>Криптографическая стойкость:</h4>
+                                        <p>Более 10²³ возможных комбинаций ключей</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1943</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Взлом Энигмы в Блетчли-парке</h3>
+                                <p>
+                                    Команда британских криптоаналитиков под руководством Алана Тьюринга 
+                                    успешно взломала код Энигмы, сократив войну на 2-4 года.
+                                </p>
+                                <div class="bletchley-achievements">
+                                    <div class="achievement">
+                                        <h4>🧠 Алан Тьюринг</h4>
+                                        <p>Создал машину "Бомба" для автоматизации взлома</p>
+                                    </div>
+                                    <div class="achievement">
+                                        <h4>⚡ Колосс</h4>
+                                        <p>Первый программируемый компьютер для криптоанализа</p>
+                                    </div>
+                                    <div class="achievement">
+                                        <h4>🎯 Операция "Ультра"</h4>
+                                        <p>Секретная программа перехвата и расшифровки</p>
+                                    </div>
+                                </div>
+                                <blockquote>
+                                    "Работа, проделанная в Блетчли-парке, сократила войну на несколько лет 
+                                    и спасла бесчисленное количество жизней" - Историки
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modern Era -->
+                <div class="period-section" id="modern">
+                    <h2 class="period-title">💻 Компьютерная эра (1945-2000)</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1945</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Клод Шеннон</h3>
+                                <p>
+                                    Опубликовал статью "Теория связи в секретных системах", 
+                                    заложив математические основы современной криптографии.
+                                </p>
+                                <div class="shannon-contributions">
+                                    <div class="contribution">
+                                        <h4>🔐 Совершенная секретность</h4>
+                                        <p>Математическое определение абсолютной криптографической стойкости</p>
+                                    </div>
+                                    <div class="contribution">
+                                        <h4>📊 Теория информации</h4>
+                                        <p>Энтропия как мера информационного содержания</p>
+                                    </div>
+                                    <div class="contribution">
+                                        <h4>🎲 Случайность в криптографии</h4>
+                                        <p>Важность истинной случайности для ключей</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1975</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Data Encryption Standard (DES)</h3>
+                                <p>
+                                    IBM и NSA создали первый общедоступный стандарт симметричного шифрования. 
+                                    DES стал основой коммерческой криптографии.
+                                </p>
+                                <div class="des-specs">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Размер ключа:</span>
+                                        <span class="spec-value">56 бит</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Размер блока:</span>
+                                        <span class="spec-value">64 бит</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Раунды:</span>
+                                        <span class="spec-value">16</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Структура:</span>
+                                        <span class="spec-value">Сеть Фейстеля</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1976</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Диффи-Хеллман</h3>
+                                <p>
+                                    Уитфилд Диффи и Мартин Хеллман опубликовали революционную работу 
+                                    "Новые направления в криптографии", представив концепцию 
+                                    криптографии с открытым ключом.
+                                </p>
+                                <div class="diffie-hellman-impact">
+                                    <h4>Революционные идеи:</h4>
+                                    <ul>
+                                        <li>Асимметричное шифрование</li>
+                                        <li>Цифровые подписи</li>
+                                        <li>Протокол обмена ключами</li>
+                                        <li>Решение проблемы распределения ключей</li>
+                                    </ul>
+                                    <div class="dh-protocol">
+                                        <h4>Протокол Диффи-Хеллмана:</h4>
+                                        <div class="protocol-steps">
+                                            <div class="protocol-step">1. Выбор общих параметров g, p</div>
+                                            <div class="protocol-step">2. Алиса: a (секрет), A = g^a mod p (открыто)</div>
+                                            <div class="protocol-step">3. Боб: b (секрет), B = g^b mod p (открыто)</div>
+                                            <div class="protocol-step">4. Общий ключ: K = A^b = B^a = g^(ab) mod p</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1977</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>RSA</h3>
+                                <p>
+                                    Рон Ривест, Ади Шамир и Леонард Адлеман создали первый 
+                                    практический алгоритм асимметричного шифрования.
+                                </p>
+                                <div class="rsa-innovation">
+                                    <h4>Математическая основа:</h4>
+                                    <p>Сложность факторизации произведения больших простых чисел</p>
+                                    <div class="rsa-formulas">
+                                        <div class="formula-item">
+                                            <span class="formula-label">Генерация ключей:</span>
+                                            <span class="formula-text">n = p × q, φ(n) = (p-1)(q-1)</span>
+                                        </div>
+                                        <div class="formula-item">
+                                            <span class="formula-label">Шифрование:</span>
+                                            <span class="formula-text">c = m^e mod n</span>
+                                        </div>
+                                        <div class="formula-item">
+                                            <span class="formula-label">Дешифрование:</span>
+                                            <span class="formula-text">m = c^d mod n</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">1991</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Pretty Good Privacy (PGP)</h3>
+                                <p>
+                                    Фил Циммерман создал PGP - первую широкодоступную программу 
+                                    для шифрования электронной почты и файлов.
+                                </p>
+                                <div class="pgp-features">
+                                    <div class="feature-item">
+                                        <span class="feature-icon">🔐</span>
+                                        <span>Гибридное шифрование (RSA + симметричные алгоритмы)</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <span class="feature-icon">✍️</span>
+                                        <span>Цифровые подписи</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <span class="feature-icon">🕸️</span>
+                                        <span>Сеть доверия (Web of Trust)</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <span class="feature-icon">🗜️</span>
+                                        <span>Сжатие данных</span>
+                                    </div>
+                                </div>
+                                <div class="pgp-controversy">
+                                    <h4>⚖️ Политические последствия</h4>
+                                    <p>
+                                        Распространение PGP привело к "Крипто-войнам" - противостоянию 
+                                        между правительством США и сторонниками свободной криптографии.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantum Future -->
+                <div class="period-section" id="quantum">
+                    <h2 class="period-title">🌐 Квантовое будущее (2000-...)</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">2001</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Advanced Encryption Standard (AES)</h3>
+                                <p>
+                                    NIST объявил AES новым стандартом симметричного шифрования, 
+                                    заменившим устаревший DES.
+                                </p>
+                                <div class="aes-advantages">
+                                    <ul>
+                                        <li>Поддержка ключей 128, 192, 256 бит</li>
+                                        <li>Высокая производительность</li>
+                                        <li>Открытый алгоритм Rijndael</li>
+                                        <li>Устойчивость к известным атакам</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">2013</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Откровения Эдварда Сноудена</h3>
+                                <p>
+                                    Утечки АНБ раскрыли масштабы государственной слежки и 
+                                    попытки ослабления криптографических стандартов.
+                                </p>
+                                <div class="snowden-revelations">
+                                    <h4>Ключевые откровения:</h4>
+                                    <ul>
+                                        <li>Массовая слежка за интернет-трафиком</li>
+                                        <li>Компрометация генераторов случайных чисел</li>
+                                        <li>Бэкдоры в криптографических стандартах</li>
+                                        <li>Программы взлома популярных сервисов</li>
+                                    </ul>
+                                </div>
+                                <div class="post-snowden-crypto">
+                                    <h4>Последствия для криптографии:</h4>
+                                    <ul>
+                                        <li>Рост популярности end-to-end шифрования</li>
+                                        <li>Переход на более стойкие алгоритмы</li>
+                                        <li>Развитие децентрализованных систем</li>
+                                        <li>Повышение осведомленности о приватности</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">2016</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Протокол Signal</h3>
+                                <p>
+                                    Open Whisper Systems разработала Signal Protocol - 
+                                    современный стандарт для безопасных мессенджеров.
+                                </p>
+                                <div class="signal-features">
+                                    <div class="signal-feature">
+                                        <h4>🔄 Double Ratchet</h4>
+                                        <p>Обеспечивает perfect forward secrecy и future secrecy</p>
+                                    </div>
+                                    <div class="signal-feature">
+                                        <h4>🎯 X3DH</h4>
+                                        <p>Протокол установления ключей для асинхронного общения</p>
+                                    </div>
+                                    <div class="signal-feature">
+                                        <h4>🛡️ Sesame Algorithm</h4>
+                                        <p>Защита метаданных сообщений</p>
+                                    </div>
+                                </div>
+                                <div class="signal-adoption">
+                                    <h4>Принятие индустрией:</h4>
+                                    <p>WhatsApp, Facebook Messenger, Skype, Google Allo используют Signal Protocol</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">2019</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Квантовое превосходство Google</h3>
+                                <p>
+                                    Google объявил о достижении квантового превосходства с процессором Sycamore, 
+                                    выполнившим за 200 секунд вычисление, которое заняло бы у классического 
+                                    суперкомпьютера 10,000 лет.
+                                </p>
+                                <div class="quantum-implications">
+                                    <h4>Угрозы для криптографии:</h4>
+                                    <ul>
+                                        <li>RSA и ECDSA будут взломаны алгоритмом Шора</li>
+                                        <li>Симметричные ключи нужно увеличить вдвое (алгоритм Гровера)</li>
+                                        <li>Хеш-функции остаются относительно безопасными</li>
+                                    </ul>
+                                </div>
+                                <div class="quantum-timeline">
+                                    <h4>Прогнозы экспертов:</h4>
+                                    <ul>
+                                        <li>2030-2040: Квантовые компьютеры, способные взломать RSA-2048</li>
+                                        <li>2025-2030: Массовый переход на постквантовые алгоритмы</li>
+                                        <li>2040+: Квантовый интернет и квантовое распределение ключей</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">2022</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Стандартизация постквантовой криптографии</h3>
+                                <p>
+                                    NIST объявил первые стандарты постквантовой криптографии, 
+                                    устойчивые к атакам квантовых компьютеров.
+                                </p>
+                                <div class="pqc-standards">
+                                    <div class="pqc-category">
+                                        <h4>🔐 Для шифрования:</h4>
+                                        <div class="algorithm-card">
+                                            <h5>CRYSTALS-Kyber</h5>
+                                            <p>Основан на проблеме Learning With Errors (LWE)</p>
+                                        </div>
+                                    </div>
+                                    <div class="pqc-category">
+                                        <h4>✍️ Для цифровых подписей:</h4>
+                                        <div class="algorithm-card">
+                                            <h5>CRYSTALS-Dilithium</h5>
+                                            <p>Решетчатая криптография</p>
+                                        </div>
+                                        <div class="algorithm-card">
+                                            <h5>FALCON</h5>
+                                            <p>Компактные подписи на решетках</p>
+                                        </div>
+                                        <div class="algorithm-card">
+                                            <h5>SPHINCS+</h5>
+                                            <p>Подписи на хеш-функциях</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item future-item">
+                            <div class="timeline-marker">
+                                <div class="timeline-year">2030+</div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>Будущее криптографии</h3>
+                                <p>
+                                    Ожидаемые развития в области информационной безопасности 
+                                    и криптографических технологий.
+                                </p>
+                                <div class="future-trends">
+                                    <div class="trend">
+                                        <h4>🌐 Квантовый интернет</h4>
+                                        <p>Глобальная сеть квантовых каналов связи с абсолютной безопасностью</p>
+                                    </div>
+                                    <div class="trend">
+                                        <h4>🧠 Гомоморфное шифрование</h4>
+                                        <p>Вычисления над зашифрованными данными без их расшифровки</p>
+                                    </div>
+                                    <div class="trend">
+                                        <h4>🎯 Биометрическая криптография</h4>
+                                        <p>Использование биометрических данных как криптографических ключей</p>
+                                    </div>
+                                    <div class="trend">
+                                        <h4>⚛️ Квантовая ДНК-криптография</h4>
+                                        <p>Хранение информации в ДНК с квантовой защитой</p>
+                                    </div>
+                                    <div class="trend">
+                                        <h4>🤖 ИИ в криптографии</h4>
+                                        <p>Машинное обучение для создания и анализа шифров</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Timeline -->
+        <section class="interactive-timeline">
+            <div class="container">
+                <h2 class="section__title">Интерактивная временная шкала</h2>
+                <div class="timeline-slider">
+                    <div class="slider-track" id="timeline-track">
+                        <div class="slider-handle" id="timeline-handle"></div>
+                        <div class="timeline-markers">
+                            <div class="marker" data-year="-1900" style="left: 0%">1900 до н.э.</div>
+                            <div class="marker" data-year="50" style="left: 20%">50 н.э.</div>
+                            <div class="marker" data-year="1466" style="left: 40%">1466</div>
+                            <div class="marker" data-year="1863" style="left: 60%">1863</div>
+                            <div class="marker" data-year="1976" style="left: 80%">1976</div>
+                            <div class="marker" data-year="2024" style="left: 100%">2024</div>
+                        </div>
+                    </div>
+                    <div class="timeline-info" id="timeline-info">
+                        <h3 id="timeline-event-title">Выберите период на временной шкале</h3>
+                        <p id="timeline-event-description">Перемещайте ползунок для изучения различных эпох криптографии</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <section class="page-navigation">
+            <div class="container">
+                <div class="nav-links">
+                    <a href="modern.html" class="nav-link nav-link--prev">
+                        ← Современные шифры
+                    </a>
+                    <a href="index.html" class="nav-link nav-link--next">
+                        Главная страница →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <h3>🔐 CryptoLab</h3>
+                    <p>Изучайте криптографию интерактивно</p>
+                </div>
+                <div class="footer__links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="caesar.html">Шифр Цезаря</a></li>
+                        <li><a href="vigenere.html">Шифр Виженера</a></li>
+                        <li><a href="modern.html">Современные шифры</a></li>
+                        <li><a href="history.html">История</a></li>
+                    </ul>
+                </div>
+                <div class="footer__info">
+                    <h4>Информация</h4>
+                    <p>Образовательный проект для изучения основ криптографии и шифрования.</p>
+                    <p>&copy; 2024 CryptoLab. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
